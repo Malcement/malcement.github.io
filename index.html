@@ -626,7 +626,7 @@ function card(p){
   p._s = norm([p.code, p.ar, p.t, c.name, (p.b || []).join(" "), p.std].join(" "));
   return `<article class="card" data-id="${p.id}" style="--c:${c.c}">
     <button class="plate" type="button" data-open="${p.id}" aria-label="تفاصيل ${esc(title(p))}"><span class="ctag"></span>${std}
-      <img src="img/${p.id}.webp" alt="${esc(title(p))}" loading="lazy" decoding="async"></button>
+      <img src="img/${p.id}.webp?v=2" alt="${esc(title(p))}" loading="lazy" decoding="async"></button>
     <div class="body" data-open="${p.id}">${head}<p class="desc">${esc(p.t)}</p>
       ${p.pack ? `<span class="pack">${ICON_BOX}${esc(p.pack)}</span>` : ""}<span class="more-hint">التفاصيل والكمية ‹</span></div>
     <div class="actions">
@@ -680,7 +680,7 @@ function openProduct(id, push){
   overlay.className = "overlay"; overlay.setAttribute("dir","rtl");
   overlay.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" style="--c:${c.c}">
     <div class="media"><span class="grab" aria-hidden="true"></span><button class="x" type="button" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <img src="img/${p.id}.webp" alt="${esc(title(p))}"></div>
+      <img src="img/${p.id}.webp?v=2" alt="${esc(title(p))}"></div>
     <div class="info">
       <div class="kicker"><i></i>${esc(c.name)}</div>
       <div>${p.code ? `<div class="code" id="sh-t">${esc(p.code)}</div><h3 style="margin-top:8px">${esc(p.ar)}</h3>` : `<h3 id="sh-t" style="font-size:1.6rem">${esc(p.ar)}</h3>`}</div>
