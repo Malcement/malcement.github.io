@@ -276,6 +276,69 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8p
 .toast{position:fixed; z-index:100; bottom:calc(90px + env(safe-area-inset-bottom,0px)); left:50%; translate:-50% 0; background:var(--ink); color:var(--bg); padding:.6em 1.1em; border-radius:999px; font-weight:600; font-size:.92rem; opacity:0; transition:opacity .2s; pointer-events:none}
 .toast.show{opacity:1}
 
+
+.promo{display:flex; align-items:center; justify-content:center; gap:10px; background:#F26B1D; color:#fff; text-decoration:none; padding-block:10px; padding-left:var(--gutter-l); padding-right:var(--gutter-r); font-size:.95rem; flex-wrap:wrap; text-align:center}
+.promo b{font-family:var(--f-display); font-size:1.02rem}
+.promo i{font-style:normal; font-weight:700; font-size:1.3rem; line-height:1}
+.pdot{width:9px; height:9px; border-radius:50%; background:#fff; box-shadow:0 0 0 0 rgba(255,255,255,.7); animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@media (max-width:640px){ .promo{gap:8px} .promo span:not(.pdot){display:none} }
+/* ---------- end-of-year offers (fixed palette: reads the same in both themes) ---------- */
+.offers{background:#0C2618; background-image:radial-gradient(120% 60% at 85% 0%, rgba(14,154,73,.45), transparent 60%), radial-gradient(80% 50% at 0% 100%, rgba(242,107,29,.16), transparent 60%); color:#fff; padding-block:clamp(36px,6vw,64px)}
+.of-head{display:flex; flex-direction:column; gap:10px; max-width:44em}
+.of-kicker{display:inline-flex; align-items:center; gap:8px; align-self:flex-start; background:#F26B1D; color:#fff; font-weight:700; font-size:.92rem; padding:.3em .9em; border-radius:8px}
+.of-kicker .code{font-size:1.15rem; line-height:1}
+.offers h2{font-size:clamp(2rem,5.4vw,3.4rem); font-weight:800; line-height:1.15}
+.of-head p{color:rgba(255,255,255,.86); font-size:1.02rem}
+.of-perks{display:flex; flex-wrap:wrap; gap:10px; margin-block:20px 22px}
+.perk{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:10px 14px; font-weight:600; font-size:.95rem}
+.perk svg{width:22px; height:22px; flex:none; color:#F9A66C}
+.perk.gift{background:#F26B1D; border-color:#F26B1D}
+.perk.gift svg{color:#fff}
+.deals{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px}
+.deal-card{display:grid; grid-template-columns:118px 1fr; background:#fff; color:#13201A; border-radius:18px; overflow:hidden; min-width:0}
+.dc-img{position:relative; background:#ECF1ED; display:grid; place-items:center; padding:12px}
+.dc-img img{width:100%; height:100%; max-height:150px; object-fit:contain; mix-blend-mode:multiply}
+.dc-img .ph{font-family:var(--f-code); font-weight:700; font-size:1.7rem; color:#0E9A49; direction:ltr; text-align:center; line-height:1}
+.vtag{position:absolute; top:8px; inset-inline-start:8px; display:inline-flex; align-items:center; gap:4px; background:#E5342B; color:#fff; font-size:.7rem; font-weight:700; padding:.15em .5em; border-radius:6px}
+.vtag svg{width:9px; height:9px}
+.dc-body{display:flex; flex-direction:column; gap:6px; padding:12px 14px 14px; min-width:0}
+.dc-name .code{display:block; font-size:1.45rem; line-height:1.05}
+.dc-name .sub{font-size:.86rem; color:#56655C; font-weight:500}
+.dc-tags{display:flex; flex-wrap:wrap; gap:5px}
+.dc-tags span{font-size:.72rem; font-weight:700; background:#13201A; color:#fff; padding:.1em .55em; border-radius:6px}
+.dc-tags span.save{background:#F26B1D}
+.prices{list-style:none; margin:2px 0 0; padding:0; display:flex; flex-direction:column; gap:4px}
+.prices li{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px}
+.prices .vl{font-size:.82rem; font-weight:600; color:#56655C; min-width:3.6em}
+.prices .now{font-family:var(--f-display); font-size:1.75rem; font-weight:800; color:#0E9A49; line-height:1; font-variant-numeric:tabular-nums}
+.prices .now small{font-size:.95rem; font-weight:700; margin-inline-start:2px}
+.prices s{color:#E5342B; font-weight:600; font-size:.95rem; text-decoration-thickness:2px; font-variant-numeric:tabular-nums}
+.prices .note{font-size:.78rem; font-weight:700; color:#F26B1D}
+.dc-act{display:flex; gap:6px; margin-top:auto; padding-top:6px}
+.dc-act .btn{min-height:42px; font-size:.9rem; padding-inline:.9em}
+.dc-act .btn-wa{flex:1}
+.dc-act .btn-soft{background:#ECF1ED}
+.of-foot{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:20px}
+.of-foot p{color:rgba(255,255,255,.72); font-size:.86rem; max-width:40em}
+.deal{position:absolute; bottom:10px; inset-inline-start:10px; background:#F26B1D; color:#fff; font-weight:700; font-size:.8rem; padding:.2em .6em; border-radius:7px; box-shadow:0 4px 10px rgba(242,107,29,.35)}
+.sheet-deal{border-radius:14px; background:#0C2618; color:#fff; padding:12px 14px; display:flex; flex-direction:column; gap:6px}
+.sheet-deal b.t{font-family:var(--f-display); font-size:.98rem; color:#F9A66C}
+.sheet-deal .prices .now{color:#3BD17D}
+.sheet-deal .prices .vl{color:rgba(255,255,255,.75)}
+.sheet-deal .prices s{color:#FF7A70}
+.addr{display:flex; flex-direction:column; gap:8px; margin-top:16px}
+.addr span{display:flex; align-items:center; gap:8px; font-weight:600}
+.addr svg{width:20px; height:20px; flex:none; color:#C9F2D9}
+@media (max-width:640px){
+  .offers{padding-block:30px 34px}
+  .of-perks{flex-direction:column; margin-block:16px 18px; gap:8px}
+  .deals{grid-template-columns:1fr; gap:10px}
+  .deal-card{grid-template-columns:108px 1fr; border-radius:16px}
+  .dc-body{padding:11px 12px 12px}
+  .of-foot .btn{width:100%}
+}
+
 /* ---------- phone-first refinements ---------- */
 html{-webkit-text-size-adjust:100%}
 a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
@@ -380,6 +443,7 @@ a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
   <div class="wrap">
     <a href="#top" aria-label="Malcement"><img class="logo" src="img/logo-color.webp" alt="Malcement لتجارة مواد البناء والأسمنت" width="700" height="122"></a>
     <nav aria-label="روابط سريعة">
+      <a class="lnk" href="#offers">العروض</a>
       <a class="lnk" href="#products">المنتجات</a>
       <a class="lnk" href="#book">الكتالوج الكامل</a>
       <a class="lnk" href="#contact">تواصل معنا</a>
@@ -389,6 +453,7 @@ a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
 </header>
 
 <main id="top">
+  <a class="promo" href="#offers"><span class="pdot"></span><b>عروض نهاية السنة · شهر 12</b><span>حتى نفاذ الكمية</span><i aria-hidden="true">‹</i></a>
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
@@ -396,7 +461,7 @@ a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
         <h1>مواد بناء متخصصة، من الأساس حتى الدهان</h1>
         <p class="lead">إضافات، صمغ بلاط، جص وقصارة، مواد ختم وعزل، ترميم الباطون، جفصين ودهانات. اختر المنتج، احسب الكمية، واطلب عرض السعر مباشرة على واتساب.</p>
         <div class="hero-cta">
-          <a class="btn btn-light" href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>تصفّح المنتجات</a>
+          <a class="btn btn-light" href="#offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>عروض نهاية السنة</a>
           <a class="btn btn-ghost" data-wa="quote" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>اطلب عرض سعر</a>
         </div>
         <div class="stats">
@@ -409,6 +474,25 @@ a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
       <div class="hero-art">
         <img class="photo" src="img/b-hero.webp" alt="صب الباطون في موقع بناء" fetchpriority="high">
         <img class="mark" src="img/eagle-white.webp" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </section>
+
+  <section class="offers" id="offers" aria-labelledby="of-h">
+    <div class="wrap">
+      <div class="of-head">
+        <span class="of-kicker">عرض شهر <span class="code">12</span> · حتى نفاذ الكمية</span>
+        <h2 id="of-h">عروض نهاية السنة</h2>
+        <p>أسعار خاصة على مواد BG ودهانات SIMPLY. اختر العرض واحجزه على واتساب، والتوصيل متوفر لكل المناطق.</p>
+      </div>
+      <div class="of-perks">
+        <span class="perk gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>هدية: جالون 5 لتر مع كل مشتاح كامل</span>
+        <span class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 4h14v12H1zM15 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>خدمة توصيل لكل المناطق</span>
+      </div>
+      <div class="deals" id="deals"></div>
+      <div class="of-foot">
+        <p>الأسعار بالشيكل للعبوة الواحدة، سارية خلال شهر 12 أو حتى نفاذ الكمية.</p>
+        <a class="btn btn-light btn-sm" href="#products">تصفّح كل المنتجات</a>
       </div>
     </div>
   </section>
@@ -459,6 +543,10 @@ a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
       <div>
         <h2 id="ct-h">جاهزين نخدم مشروعك</h2>
         <p>توزيع جملة لكافة فلسطين. أرسل لنا اسم المنتج والكمية، ونرد عليك بعرض السعر ومعلومات التوصيل.</p>
+        <div class="addr">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>بيت لحم، الخضر، منطقة المناشير</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 4h14v12H1zM15 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>خدمة توصيل لكل المناطق</span>
+        </div>
       </div>
       <div class="lines" id="lines"></div>
     </div>
@@ -571,6 +659,29 @@ const P = [
  {id:"evocem", c:"cem", code:"EvoCem™", ar:"إسمنت بورتلاند مخلوط 32.5N", pg:31, std:"CEM II/B-M", t:"إسمنت «أخضر» من هانسون (Heidelberg Materials) ببصمة كربون منخفضة بشكل ملحوظ.", b:["يحسّن قابلية تشغيل الخلطة في الموقع.","مريح وفعّال لأعمال لصق البلوك والبلاط.","ملائم لمجموعة واسعة من أعمال البناء والترميم والبنية التحتية."], pack:"كيس 25 كغم"}
 ];
 
+/* ---------- end-of-year offers (December): video prices first, then the sales notes ---------- */
+const OFFERS = [
+ {pid:"bg701", name:"BG 701", sub:"رديتوب · عازل اسمنتي", video:true, v:[{l:"أبيض", old:100, now:87},{l:"سكني", now:75}]},
+ {pid:"bg505", name:"BG 505", sub:"باجار خارجي", video:true, v:[{l:"أبيض", old:47, now:36},{l:"سكني", old:46, now:35}]},
+ {pid:"bgglu", name:"BG GLU", sub:"عازل أكريليك للأسطح", video:true, v:[{old:310, now:260}]},
+ {pid:"simply-basic", name:"SIMPLY Basic", sub:"دهان أكريلي داخلي", video:true, v:[{l:"16 لتر", old:130, now:115},{l:"5 لتر", now:49}]},
+ {pid:"bg510", name:"BG 510", sub:"رشقة جاهزة: كل الخلطة بكيس واحد", video:true, note:"بسعر الإسمنت", v:[{l:"الكيس", now:17}]},
+ {pid:"bg292", name:"BG SEAL 292", sub:"عازل بيتوميني", v:[{old:350, now:300}]},
+ {pid:"bg11", name:"BG 11+", sub:"سقف مصفّح مع شعيرات", tags:["آخر 3 مشاتيح","طبعة قديمة"], v:[{old:125, now:100}]},
+ {pid:"simply-classic", name:"SIMPLY Classic+", sub:"دهان أكريلي داخلي وخارجي", v:[{l:"18 لتر", old:260, now:180},{l:"5 لتر", now:68}]},
+ {pid:"sid", name:"SID Bond", sub:"شيد بوند", tags:["آخر 8 مشاتيح"], v:[{l:"18 لتر", now:80},{l:"5 لتر", now:38}]},
+ {pid:"shpachtel", name:"Shpachtel Bond", sub:"شبختيل بوند", tags:["آخر 10 مشاتيح"], v:[{now:45}]},
+ {img:"shlikht", name:"شلخت قصارة", sub:"SIMPLY · 18 لتر", v:[{now:125}]},
+ {img:"primer", name:"برايمر شلخت", sub:"برايمر أكريلي BG", v:[{now:140}]},
+ {name:"BG 410", tags:["آخر 3 مشاتيح"], v:[{now:26}]},
+ {name:"بوندرول", sub:"Bondrol", v:[{now:127}]}
+];
+const OFF = {}; OFFERS.forEach(o => { if (o.pid) OFF[o.pid] = o; });
+const minNow = o => Math.min(...o.v.map(x => x.now));
+const saveOf = o => Math.max(0, ...o.v.map(x => x.old ? x.old - x.now : 0));
+const priceList = (o, cls) => `<ul class="prices ${cls || ""}">${o.v.map(x => `<li>${x.l ? `<span class="vl">${esc(x.l)}</span>` : ""}<b class="now">${x.now}<small>₪</small></b>${x.old ? `<s>بدل ${x.old} ₪</s>` : ""}</li>`).join("")}${o.note ? `<li><span class="note">${esc(o.note)}</span></li>` : ""}</ul>`;
+const offerText = o => o.name + (o.sub ? " (" + o.sub + ")" : "") + ": " + o.v.map(x => (x.l ? x.l + " " : "") + x.now + " شيكل").join("، ");
+
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
 const catOf = id => CATS.find(c => c.id === id);
@@ -625,7 +736,7 @@ function card(p){
     : `<span class="ar lone">${esc(p.ar)}</span>`;
   p._s = norm([p.code, p.ar, p.t, c.name, (p.b || []).join(" "), p.std].join(" "));
   return `<article class="card" data-id="${p.id}" style="--c:${c.c}">
-    <button class="plate" type="button" data-open="${p.id}" aria-label="تفاصيل ${esc(title(p))}"><span class="ctag"></span>${std}
+    <button class="plate" type="button" data-open="${p.id}" aria-label="تفاصيل ${esc(title(p))}"><span class="ctag"></span>${std}${OFF[p.id] ? `<span class="deal">عرض ${minNow(OFF[p.id])} ₪</span>` : ""}
       <img src="img/${p.id}.webp?v=2" alt="${esc(title(p))}" loading="lazy" decoding="async"></button>
     <div class="body" data-open="${p.id}">${head}<p class="desc">${esc(p.t)}</p>
       ${p.pack ? `<span class="pack">${ICON_BOX}${esc(p.pack)}</span>` : ""}<span class="more-hint">التفاصيل والكمية ‹</span></div>
@@ -635,6 +746,22 @@ function card(p){
     </div></article>`;
 }
 function stdLabel(s){ return s === "5452" ? "مياه شرب 5452" : s === "FIRE" ? "مقاوم للحريق" : s === "EPD" ? "EPD Verified" : s === "R4" ? "R4 · EN 1504-3" : s; }
+
+/* ---------- offers ---------- */
+const PLAY = '<svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>';
+$("#deals").innerHTML = OFFERS.map(o => {
+  const img = o.pid || o.img;
+  const s = saveOf(o);
+  const tags = [...(o.tags || []).map(t => `<span>${esc(t)}</span>`), s ? `<span class="save">وفّر ${s} ₪</span>` : ""].join("");
+  return `<article class="deal-card">
+    <div class="dc-img">${img ? `<img src="img/${img}.webp?v=2" alt="${esc(o.name)}" loading="lazy" decoding="async">` : `<span class="ph">${esc(o.name)}</span>`}${o.video ? `<span class="vtag">${PLAY}في الفيديو</span>` : ""}</div>
+    <div class="dc-body">
+      <div class="dc-name"><span class="code">${esc(o.name)}</span>${o.sub ? `<span class="sub">${esc(o.sub)}</span>` : ""}</div>
+      ${tags ? `<div class="dc-tags">${tags}</div>` : ""}
+      ${priceList(o)}
+      <div class="dc-act"><a class="btn btn-wa" href="${waLink(GREET + "شاهدت عروض نهاية السنة وأريد حجز:\n" + offerText(o))}" target="_blank" rel="noopener">${ICON_WA}احجز العرض</a>${o.pid ? `<button class="btn btn-soft" type="button" data-open="${o.pid}">التفاصيل</button>` : ""}</div>
+    </div></article>`;
+}).join("");
 
 /* ---------- filtering ---------- */
 let cat = "all", q = "";
@@ -686,6 +813,7 @@ function openProduct(id, push){
       <div>${p.code ? `<div class="code" id="sh-t">${esc(p.code)}</div><h3 style="margin-top:8px">${esc(p.ar)}</h3>` : `<h3 id="sh-t" style="font-size:1.6rem">${esc(p.ar)}</h3>`}</div>
       <p class="tag">${esc(p.t)}</p>
       ${p.b && p.b.length ? `<ul>${p.b.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${OFF[p.id] ? `<div class="sheet-deal"><b class="t">عرض نهاية السنة · شهر 12</b>${priceList(OFF[p.id])}</div>` : ""}
       <dl class="specs">
         ${p.use ? `<dt>الاستهلاك</dt><dd>${esc(p.use)}</dd>` : ""}
         ${p.pack ? `<dt>العبوة</dt><dd>${esc(p.pack)}</dd>` : ""}
@@ -695,7 +823,7 @@ function openProduct(id, push){
       </dl>
       ${p.calc ? calcHTML(p) : ""}
       <div class="sheet-cta">
-        <a class="btn btn-wa" id="sh-wa" href="${waProduct(p)}" target="_blank" rel="noopener">${ICON_WA}اطلب عرض سعر عبر واتساب</a>
+        <a class="btn btn-wa" id="sh-wa" href="${OFF[p.id] ? waLink(GREET + "شاهدت عروض نهاية السنة وأريد حجز:\n" + offerText(OFF[p.id])) : waProduct(p)}" target="_blank" rel="noopener">${ICON_WA}اطلب عرض سعر عبر واتساب</a>
         <button class="btn btn-soft" type="button" data-page="${p.pg}">صفحة الكتالوج</button>
       </div>
     </div></div>`;
