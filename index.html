@@ -72,6 +72,8 @@ img{display:block}
 .btn-wa:hover{background:#18984a}
 .btn-light{background:#fff; color:#0A5A2C}
 .btn-light:hover{background:#EAF6EE}
+.btn-gold{background:linear-gradient(135deg,#FFE7A0,#F5B83D); color:#4A0710; box-shadow:0 8px 22px -10px rgba(245,184,61,.8)}
+.btn-gold:hover{filter:brightness(1.05)}
 .btn-ghost{background:transparent; color:inherit; box-shadow:inset 0 0 0 1.5px currentColor}
 .btn-soft{background:var(--tile); color:#13201A}
 .btn-sm{min-height:40px; padding:.45em 1em; font-size:.92rem}
@@ -97,8 +99,8 @@ img{display:block}
 .stats{display:flex; flex-wrap:wrap; gap:clamp(18px,3vw,40px); padding-top:8px; border-top:1px solid rgba(255,255,255,.22)}
 .stat b{display:block; font-family:var(--f-display); font-size:clamp(1.6rem,3vw,2.2rem); font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums}
 .stat span{font-size:.9rem; color:rgba(255,255,255,.82)}
-.hero-art{position:relative; min-width:0; aspect-ratio:4/4.4; max-width:100%; border-radius:28px; overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
-.hero-art img.photo{width:100%; height:100%; object-fit:cover}
+.hero-art{position:relative; min-width:0; aspect-ratio:4/5; max-width:100%; border-radius:28px; overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.hero-art img.photo{width:100%; height:100%; object-fit:cover; object-position:50% 0%}
 .hero-art .mark{position:absolute; inset:auto 20px 20px auto; width:26%; max-width:120px; opacity:.95; filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
 .hero-ridge{position:absolute; inset:auto 0 0 0; height:46px; color:var(--bg)}
 @media (max-width:860px){
@@ -277,27 +279,25 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8p
 .toast.show{opacity:1}
 
 
-.promo{display:flex; align-items:center; justify-content:center; gap:10px; background:#F26B1D; color:#fff; text-decoration:none; padding-block:10px; padding-left:var(--gutter-l); padding-right:var(--gutter-r); font-size:.95rem; flex-wrap:wrap; text-align:center}
-.promo b{font-family:var(--f-display); font-size:1.02rem}
+.promo{display:flex; align-items:center; justify-content:center; gap:10px; background:linear-gradient(90deg,#5E0B16,#B3161F 55%,#E0451B); color:#fff; text-decoration:none; padding-block:10px; padding-left:var(--gutter-l); padding-right:var(--gutter-r); font-size:.95rem; flex-wrap:wrap; text-align:center}
+.promo b{font-family:var(--f-display); font-size:1.02rem; color:#FFD66B}
 .promo i{font-style:normal; font-weight:700; font-size:1.3rem; line-height:1}
-.pdot{width:9px; height:9px; border-radius:50%; background:#fff; box-shadow:0 0 0 0 rgba(255,255,255,.7); animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.pdot{width:9px; height:9px; border-radius:50%; background:#FFD66B; box-shadow:0 0 0 0 rgba(255,214,107,.7); animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,214,107,0)}100%{box-shadow:0 0 0 0 rgba(255,214,107,0)}}
 @media (max-width:640px){ .promo{gap:8px} .promo span:not(.pdot){display:none} }
 /* ---------- end-of-year offers (fixed palette: reads the same in both themes) ---------- */
-.offers{background:#0C2618; background-image:radial-gradient(120% 60% at 85% 0%, rgba(14,154,73,.45), transparent 60%), radial-gradient(80% 50% at 0% 100%, rgba(242,107,29,.16), transparent 60%); color:#fff; padding-block:clamp(36px,6vw,64px)}
+.offers{background-color:#7A0E19; background-image:radial-gradient(rgba(255,214,107,.16) 1px, transparent 1.6px), radial-gradient(90% 60% at 100% 0%, rgba(255,140,40,.55), transparent 65%), linear-gradient(165deg,#4A0710 0%,#8E1220 45%,#C8261C 100%); background-size:22px 22px, auto, auto; color:#fff; padding-block:clamp(36px,6vw,64px); position:relative}
 .of-head{display:flex; flex-direction:column; gap:10px; max-width:44em}
-.of-kicker{display:inline-flex; align-items:center; gap:8px; align-self:flex-start; background:#F26B1D; color:#fff; font-weight:700; font-size:.92rem; padding:.3em .9em; border-radius:8px}
+.of-kicker{display:inline-flex; align-items:center; gap:8px; align-self:flex-start; background:linear-gradient(135deg,#FFE7A0,#F5B83D); color:#4A0710; font-weight:700; font-size:.92rem; padding:.3em .9em; border-radius:8px}
 .of-kicker .code{font-size:1.15rem; line-height:1}
-.offers h2{font-size:clamp(2rem,5.4vw,3.4rem); font-weight:800; line-height:1.15}
+.offers h2{font-size:clamp(2.1rem,5.6vw,3.6rem); font-weight:800; line-height:1.2; background:linear-gradient(180deg,#FFF6D8 0%,#FFD66B 55%,#F2A73A 100%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 2px 18px rgba(255,190,80,.25)}
 .of-head p{color:rgba(255,255,255,.86); font-size:1.02rem}
 .of-perks{display:flex; flex-wrap:wrap; gap:10px; margin-block:20px 22px}
 .perk{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:10px 14px; font-weight:600; font-size:.95rem}
-.perk svg{width:22px; height:22px; flex:none; color:#F9A66C}
-.perk.gift{background:#F26B1D; border-color:#F26B1D}
-.perk.gift svg{color:#fff}
+.perk svg{width:22px; height:22px; flex:none; color:#FFD66B}
 .deals{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px}
-.deal-card{display:grid; grid-template-columns:118px 1fr; background:#fff; color:#13201A; border-radius:18px; overflow:hidden; min-width:0}
-.dc-img{position:relative; background:#ECF1ED; display:grid; place-items:center; padding:12px}
+.deal-card{display:grid; grid-template-columns:118px 1fr; background:#fff; color:#13201A; border-radius:18px; overflow:hidden; min-width:0; box-shadow:0 0 0 1.5px rgba(255,214,107,.55), 0 18px 40px -22px rgba(0,0,0,.6)}
+.dc-img{position:relative; background:#FBF1E4; display:grid; place-items:center; padding:12px}
 .dc-img img{width:100%; height:100%; max-height:150px; object-fit:contain; mix-blend-mode:multiply}
 .dc-img .ph{font-family:var(--f-code); font-weight:700; font-size:1.7rem; color:#0E9A49; direction:ltr; text-align:center; line-height:1}
 .vtag{position:absolute; top:8px; inset-inline-start:8px; display:inline-flex; align-items:center; gap:4px; background:#E5342B; color:#fff; font-size:.7rem; font-weight:700; padding:.15em .5em; border-radius:6px}
@@ -307,26 +307,31 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8p
 .dc-name .sub{font-size:.86rem; color:#56655C; font-weight:500}
 .dc-tags{display:flex; flex-wrap:wrap; gap:5px}
 .dc-tags span{font-size:.72rem; font-weight:700; background:#13201A; color:#fff; padding:.1em .55em; border-radius:6px}
-.dc-tags span.save{background:#F26B1D}
+.dc-tags span.save{background:linear-gradient(135deg,#C8261C,#F26B1D)}
 .prices{list-style:none; margin:2px 0 0; padding:0; display:flex; flex-direction:column; gap:4px}
 .prices li{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px}
 .prices .vl{font-size:.82rem; font-weight:600; color:#56655C; min-width:3.6em}
-.prices .now{font-family:var(--f-display); font-size:1.75rem; font-weight:800; color:#0E9A49; line-height:1; font-variant-numeric:tabular-nums}
+.prices .now{font-family:var(--f-display); font-size:1.75rem; font-weight:800; color:#B3121F; line-height:1; font-variant-numeric:tabular-nums}
 .prices .now small{font-size:.95rem; font-weight:700; margin-inline-start:2px}
 .prices s{color:#E5342B; font-weight:600; font-size:.95rem; text-decoration-thickness:2px; font-variant-numeric:tabular-nums}
 .prices .note{font-size:.78rem; font-weight:700; color:#F26B1D}
-.dc-act{display:flex; gap:6px; margin-top:auto; padding-top:6px}
+.dc-pack{display:flex; align-items:center; gap:6px; font-size:.8rem; color:#56655C}
+.dc-pack svg{width:15px; height:15px; flex:none}
+.dc-act{display:flex; flex-direction:column; gap:6px; margin-top:auto; padding-top:8px}
+.btn-info{display:flex; align-items:center; gap:8px; width:100%; min-height:42px; border:1.5px solid #E9D3C4; background:#FFF8F1; color:#7A0E19; border-radius:12px; padding:0 12px; font-weight:700; font-size:.9rem; text-align:start}
+.btn-info svg{width:18px; height:18px; flex:none}
+.btn-info .chev{margin-inline-start:auto; font-size:1.2rem; line-height:1}
+.btn-info:hover{background:#FDEEE2; border-color:#D9B49B}
 .dc-act .btn{min-height:42px; font-size:.9rem; padding-inline:.9em}
 .dc-act .btn-wa{flex:1}
-.dc-act .btn-soft{background:#ECF1ED}
 .of-foot{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:20px}
 .of-foot p{color:rgba(255,255,255,.72); font-size:.86rem; max-width:40em}
-.deal{position:absolute; bottom:10px; inset-inline-start:10px; background:#F26B1D; color:#fff; font-weight:700; font-size:.8rem; padding:.2em .6em; border-radius:7px; box-shadow:0 4px 10px rgba(242,107,29,.35)}
-.sheet-deal{border-radius:14px; background:#0C2618; color:#fff; padding:12px 14px; display:flex; flex-direction:column; gap:6px}
-.sheet-deal b.t{font-family:var(--f-display); font-size:.98rem; color:#F9A66C}
-.sheet-deal .prices .now{color:#3BD17D}
+.deal{position:absolute; bottom:10px; inset-inline-start:10px; background:linear-gradient(135deg,#8E1220,#E0451B); color:#FFE7A0; font-weight:700; font-size:.8rem; padding:.2em .6em; border-radius:7px; box-shadow:0 4px 10px rgba(242,107,29,.35)}
+.sheet-deal{border-radius:14px; background:linear-gradient(150deg,#5E0B16,#B3161F 70%,#D9381C); color:#fff; padding:12px 14px; display:flex; flex-direction:column; gap:6px}
+.sheet-deal b.t{font-family:var(--f-display); font-size:.98rem; color:#FFD66B}
+.sheet-deal .prices .now{color:#FFE7A0}
 .sheet-deal .prices .vl{color:rgba(255,255,255,.75)}
-.sheet-deal .prices s{color:#FF7A70}
+.sheet-deal .prices s{color:#FFC2BC}
 .addr{display:flex; flex-direction:column; gap:8px; margin-top:16px}
 .addr span{display:flex; align-items:center; gap:8px; font-weight:600}
 .addr svg{width:20px; height:20px; flex:none; color:#C9F2D9}
@@ -336,6 +341,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8p
   .deals{grid-template-columns:1fr; gap:10px}
   .deal-card{grid-template-columns:108px 1fr; border-radius:16px}
   .dc-body{padding:11px 12px 12px}
+  .deal-card{grid-template-columns:104px 1fr}
   .of-foot .btn{width:100%}
 }
 
@@ -358,7 +364,7 @@ a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
   .top .btn-sm{min-height:38px; padding:.35em .9em}
 
   .hero .wrap{gap:18px; padding-block:16px 28px}
-  .hero-art{aspect-ratio:16/9; border-radius:18px}
+  .hero-art{aspect-ratio:4/3; border-radius:18px}
   .hero-art .mark{width:22%; inset:auto 12px 12px auto}
   .hero-copy{gap:16px}
   .hero h1{font-size:1.95rem}
@@ -461,7 +467,7 @@ a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
         <h1>مواد بناء متخصصة، من الأساس حتى الدهان</h1>
         <p class="lead">إضافات، صمغ بلاط، جص وقصارة، مواد ختم وعزل، ترميم الباطون، جفصين ودهانات. اختر المنتج، احسب الكمية، واطلب عرض السعر مباشرة على واتساب.</p>
         <div class="hero-cta">
-          <a class="btn btn-light" href="#offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>عروض نهاية السنة</a>
+          <a class="btn btn-gold" href="#offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>عروض نهاية السنة</a>
           <a class="btn btn-ghost" data-wa="quote" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>اطلب عرض سعر</a>
         </div>
         <div class="stats">
@@ -472,8 +478,7 @@ a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
         <div class="partners">بالشراكة مع <strong>BG BOND</strong> · <strong>KRYTON</strong> · <strong>KNAUF</strong> · <strong>HEIDELBERG MATERIALS</strong></div>
       </div>
       <div class="hero-art">
-        <img class="photo" src="img/b-hero.webp" alt="صب الباطون في موقع بناء" fetchpriority="high">
-        <img class="mark" src="img/eagle-white.webp" alt="" aria-hidden="true">
+        <img class="photo" src="img/hero-sign.webp" alt="مستودع Malcement ولافتته المضيئة ليلاً" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -486,7 +491,6 @@ a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
         <p>أسعار خاصة على مواد BG ودهانات SIMPLY. اختر العرض واحجزه على واتساب، والتوصيل متوفر لكل المناطق.</p>
       </div>
       <div class="of-perks">
-        <span class="perk gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>هدية: جالون 5 لتر مع كل مشتاح كامل</span>
         <span class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 4h14v12H1zM15 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>خدمة توصيل لكل المناطق</span>
       </div>
       <div class="deals" id="deals"></div>
@@ -748,6 +752,7 @@ function card(p){
 function stdLabel(s){ return s === "5452" ? "مياه شرب 5452" : s === "FIRE" ? "مقاوم للحريق" : s === "EPD" ? "EPD Verified" : s === "R4" ? "R4 · EN 1504-3" : s; }
 
 /* ---------- offers ---------- */
+const pOf = id => P.find(x => x.id === id) || {};
 const PLAY = '<svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>';
 $("#deals").innerHTML = OFFERS.map(o => {
   const img = o.pid || o.img;
@@ -759,7 +764,8 @@ $("#deals").innerHTML = OFFERS.map(o => {
       <div class="dc-name"><span class="code">${esc(o.name)}</span>${o.sub ? `<span class="sub">${esc(o.sub)}</span>` : ""}</div>
       ${tags ? `<div class="dc-tags">${tags}</div>` : ""}
       ${priceList(o)}
-      <div class="dc-act"><a class="btn btn-wa" href="${waLink(GREET + "شاهدت عروض نهاية السنة وأريد حجز:\n" + offerText(o))}" target="_blank" rel="noopener">${ICON_WA}احجز العرض</a>${o.pid ? `<button class="btn btn-soft" type="button" data-open="${o.pid}">التفاصيل</button>` : ""}</div>
+      ${o.pid && pOf(o.pid).pack ? `<span class="dc-pack">${ICON_BOX}${esc(pOf(o.pid).pack)}</span>` : ""}
+      <div class="dc-act"><a class="btn btn-wa" href="${waLink(GREET + "شاهدت عروض نهاية السنة وأريد حجز:\n" + offerText(o))}" target="_blank" rel="noopener">${ICON_WA}احجز العرض</a>${o.pid ? `<button class="btn-info" type="button" data-open="${o.pid}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>تفاصيل المنتج والاستهلاك<span class="chev" aria-hidden="true">‹</span></button>` : ""}</div>
     </div></article>`;
 }).join("");
 
