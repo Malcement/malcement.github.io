@@ -222,13 +222,14 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8p
 .sheet{background:var(--surface); color:var(--ink); width:min(980px,100%); max-height:min(88vh,900px); border-radius:24px; overflow:hidden; display:grid; grid-template-columns:.9fr 1.1fr; transform:translateY(16px); transition:transform .25s}
 .overlay.show .sheet{transform:none}
 .sheet .media{background:var(--tile); position:relative; display:grid; place-items:center; padding:36px; min-height:280px}
-.sheet .media img{width:100%; height:100%; max-height:520px; object-fit:contain; mix-blend-mode:multiply}
+.sheet .media{overflow:hidden}
+.sheet .media img{position:absolute; inset:28px; width:calc(100% - 56px); height:calc(100% - 56px); object-fit:contain; mix-blend-mode:multiply}
 .sheet .info{overflow-y:auto; padding:28px 30px 24px; display:flex; flex-direction:column; gap:18px; min-width:0}
 .x{position:absolute; top:14px; inset-inline-end:14px; z-index:2; width:42px; height:42px; border-radius:50%; border:0; background:#fff; color:#13201A; display:grid; place-items:center; box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .x svg{width:20px; height:20px}
 .kicker{display:flex; align-items:center; gap:8px; font-size:.88rem; font-weight:600; color:var(--muted)}
 .kicker i{width:10px; height:10px; border-radius:3px; background:var(--c)}
-.info .code{font-size:2.4rem; line-height:1}
+.info .code{font-size:2.4rem; line-height:1; text-align:right}
 .info h3{font-size:1.3rem; font-weight:700}
 .info .tag{font-weight:600; line-height:1.6}
 .info ul{margin:0; padding-inline-start:1.2em; display:flex; flex-direction:column; gap:6px; color:var(--muted)}
@@ -288,9 +289,10 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8p
 /* ---------- end-of-year offers (fixed palette: reads the same in both themes) ---------- */
 .offers{background-color:#0E1B33; background-image:radial-gradient(rgba(255,214,107,.14) 1px, transparent 1.6px), radial-gradient(90% 60% at 100% 0%, rgba(255,205,100,.22), transparent 65%), linear-gradient(165deg,#0A1428 0%,#13254A 55%,#1B3563 100%); background-size:22px 22px, auto, auto; color:#fff; padding-block:clamp(36px,6vw,64px); position:relative}
 .of-head{display:flex; flex-direction:column; gap:10px; max-width:44em}
-.of-kicker{display:inline-flex; align-items:center; gap:8px; align-self:flex-start; background:linear-gradient(135deg,#FFE7A0,#F5B83D); color:#0E1B33; font-weight:700; font-size:.92rem; padding:.3em .9em; border-radius:8px}
+.of-kicker{display:inline-flex; align-items:center; gap:8px; align-self:flex-start; background:#D3261D; color:#fff; font-weight:700; font-size:.92rem; padding:.3em .9em; border-radius:8px}
 .of-kicker .code{font-size:1.15rem; line-height:1}
 .offers h2{font-size:clamp(2.1rem,5.6vw,3.6rem); font-weight:800; line-height:1.2; background:linear-gradient(180deg,#FFF6D8 0%,#FFD66B 55%,#F2A73A 100%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 2px 18px rgba(255,190,80,.25)}
+.offers h2::after{content:""; display:block; width:84px; height:5px; border-radius:3px; background:#D3261D; margin-top:12px}
 .of-head p{color:rgba(255,255,255,.86); font-size:1.02rem}
 .of-perks{display:flex; flex-wrap:wrap; gap:10px; margin-block:20px 22px}
 .perk{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:10px 14px; font-weight:600; font-size:.95rem}
@@ -300,20 +302,21 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8p
 .dc-img{position:relative; background:#F2F1EC; display:grid; place-items:center; padding:12px}
 .dc-img img{width:100%; height:100%; max-height:150px; object-fit:contain; mix-blend-mode:multiply}
 .dc-img .ph{font-family:var(--f-code); font-weight:700; font-size:1.7rem; color:#0E9A49; direction:ltr; text-align:center; line-height:1}
-.vtag{position:absolute; top:8px; inset-inline-start:8px; display:inline-flex; align-items:center; gap:4px; background:#0E1B33; color:#FFD66B; font-size:.7rem; font-weight:700; padding:.15em .5em; border-radius:6px}
-.vtag svg{width:9px; height:9px}
 .dc-body{display:flex; flex-direction:column; gap:6px; padding:12px 14px 14px; min-width:0}
-.dc-name .code{display:block; font-size:1.45rem; line-height:1.05}
+.dc-name .code{display:block; font-size:1.7rem; line-height:1.05; text-align:right}
 .dc-name .sub{font-size:.86rem; color:#56655C; font-weight:500}
 .dc-tags{display:flex; flex-wrap:wrap; gap:5px}
 .dc-tags span{font-size:.72rem; font-weight:700; background:#13201A; color:#fff; padding:.1em .55em; border-radius:6px}
 .dc-tags span.save{background:linear-gradient(135deg,#FFE08A,#F5B83D); color:#2B1D00}
 .prices{list-style:none; margin:2px 0 0; padding:0; display:flex; flex-direction:column; gap:4px}
-.prices li{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px}
+.prices li{display:flex; align-items:center; gap:8px}
+.prices li + li{border-top:1px dashed rgba(90,110,130,.28); padding-top:5px}
+.prices .pv{margin-inline-start:auto; display:flex; flex-direction:column; align-items:flex-end; gap:2px}
+.prices .was{font-size:.86rem; font-weight:600; color:#C8261C; line-height:1.2; white-space:nowrap}
 .prices .vl{font-size:.82rem; font-weight:600; color:#56655C; min-width:3.6em}
-.prices .now{font-family:var(--f-display); font-size:1.75rem; font-weight:800; color:#0E8A42; line-height:1; font-variant-numeric:tabular-nums}
+.prices .now{font-family:var(--f-display); font-size:1.75rem; font-weight:800; color:#0E8A42; line-height:1; direction:ltr; unicode-bidi:isolate; white-space:nowrap; font-variant-numeric:tabular-nums}
 .prices .now small{font-size:.95rem; font-weight:700; margin-inline-start:2px}
-.prices s{color:#E5342B; font-weight:600; font-size:.95rem; text-decoration-thickness:2px; font-variant-numeric:tabular-nums}
+.prices s{color:#C8261C; font-weight:700; font-size:1rem; text-decoration-thickness:2px; direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums}
 .prices .note{font-size:.78rem; font-weight:700; color:#F26B1D}
 .dc-pack{display:flex; align-items:center; gap:6px; font-size:.8rem; color:#56655C}
 .dc-pack svg{width:15px; height:15px; flex:none}
@@ -337,7 +340,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8p
 .sheet-deal b.t{font-family:var(--f-display); font-size:.98rem; color:#FFD66B}
 .sheet-deal .prices .now{color:#FFE7A0}
 .sheet-deal .prices .vl{color:rgba(255,255,255,.75)}
-.sheet-deal .prices s{color:#FFC2BC}
+.sheet-deal .prices s,.sheet-deal .prices .was{color:#FFB3AB}
 .addr{display:flex; flex-direction:column; gap:8px; margin-top:16px}
 .addr span{display:flex; align-items:center; gap:8px; font-weight:600}
 .addr svg{width:20px; height:20px; flex:none; color:#C9F2D9}
@@ -432,7 +435,11 @@ a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
 @media (max-width:760px){
   .sheet{max-height:92dvh}
   .grab{display:block; position:absolute; top:8px; left:50%; translate:-50% 0; width:44px; height:5px; border-radius:3px; background:rgba(0,0,0,.18); z-index:2}
-  .sheet .media{height:min(34dvh,280px)}
+  .sheet{grid-auto-rows:max-content}
+  .sheet .media{height:min(26dvh,210px)}
+  .sheet .media img{inset:22px 56px 12px; width:calc(100% - 112px); height:calc(100% - 34px)}
+  .sheet-cta{flex-wrap:nowrap}
+  .sheet-cta .btn{font-size:.92rem; padding-inline:.8em; min-width:0}
   .x{top:12px; inset-inline-end:12px}
   .info .tag{font-size:.98rem}
   .info ul{font-size:.95rem}
@@ -502,7 +509,7 @@ a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
       <div class="deals" id="deals"></div>
       <div class="more-wrap"><button class="btn more-deals" id="moreDeals" type="button" aria-expanded="false" hidden></button></div>
       <div class="of-foot">
-        <p>الأسعار بالشيكل للعبوة الواحدة، سارية خلال شهر 12 أو حتى نفاذ الكمية.</p>
+        <p>الأسعار بالشيكل، سارية خلال شهر 12 أو حتى نفاذ الكمية.</p>
         <a class="btn btn-light btn-sm" href="#products">تصفّح كل المنتجات</a>
       </div>
     </div>
@@ -672,25 +679,26 @@ const P = [
 
 /* ---------- end-of-year offers (December): video prices first, then the sales notes ---------- */
 const OFFERS = [
- {pid:"bg701", name:"BG 701", sub:"رديتوب · عازل اسمنتي", video:true, v:[{l:"أبيض", old:100, now:87},{l:"سكني", now:75}]},
- {pid:"bg505", name:"BG 505", sub:"باجار خارجي", video:true, v:[{l:"أبيض", old:47, now:36},{l:"سكني", old:46, now:35}]},
- {pid:"bgglu", name:"BG GLU", sub:"عازل أكريليك للأسطح", video:true, v:[{old:310, now:260}]},
- {pid:"simply-basic", name:"SIMPLY Basic", sub:"دهان أكريلي داخلي", video:true, v:[{l:"16 لتر", old:130, now:115},{l:"5 لتر", now:49}]},
- {pid:"bg510", name:"BG 510", sub:"رشقة جاهزة: كل الخلطة بكيس واحد", video:true, note:"بسعر الإسمنت", v:[{l:"الكيس", old:25, now:17}]},
- {pid:"bg292", name:"BG SEAL 292", sub:"عازل بيتوميني", v:[{old:350, now:300}]},
- {pid:"bg11", name:"BG 11+", sub:"سقف مصفّح مع شعيرات", tags:["آخر 3 مشاتيح","طبعة قديمة"], v:[{old:125, now:100}]},
+ {pid:"bg701", name:"BG 701", d:"701", sub:"رديتوب · عازل اسمنتي", v:[{l:"أبيض", old:100, now:87},{l:"سكني", now:75}]},
+ {pid:"bg505", name:"BG 505", d:"505", sub:"باجار خارجي", v:[{l:"أبيض", old:47, now:36},{l:"سكني", old:46, now:35}]},
+ {pid:"bgglu", name:"BG GLU", sub:"عازل أكريليك للأسطح", v:[{old:310, now:260}]},
+ {pid:"simply-basic", name:"SIMPLY Basic", sub:"دهان أكريلي داخلي", v:[{l:"16 لتر", old:130, now:115},{l:"5 لتر", now:49}]},
+ {pid:"bg510", name:"BG 510", d:"510", sub:"رشقة جاهزة: كل الخلطة بكيس واحد", note:"بسعر الإسمنت", v:[{l:"الكيس", old:25, now:17}]},
+ {pid:"bg292", name:"BG SEAL 292", d:"292", sub:"عازل بيتوميني", v:[{old:350, now:300}]},
+ {pid:"bg11", name:"BG 11+", d:"11+", sub:"سقف مصفّح مع شعيرات", tags:["آخر 3 مشاتيح","طبعة قديمة"], v:[{old:125, now:100}]},
  {pid:"simply-classic", name:"SIMPLY Classic+", sub:"دهان أكريلي داخلي وخارجي", v:[{l:"18 لتر", old:260, now:180},{l:"5 لتر", now:68}]},
  {pid:"sid", name:"SID Bond", sub:"شيد بوند", tags:["آخر 8 مشاتيح"], v:[{l:"18 لتر", now:80},{l:"5 لتر", now:38}]},
  {pid:"shpachtel", name:"Shpachtel Bond", sub:"شبختيل بوند", tags:["آخر 10 مشاتيح"], v:[{now:45}]},
  {img:"shlikht", name:"شلخت قصارة", sub:"SIMPLY · 18 لتر", v:[{now:125}]},
  {img:"primer", name:"برايمر شلخت", sub:"برايمر أكريلي BG", v:[{now:140}]},
- {name:"BG 410", tags:["آخر 3 مشاتيح"], v:[{now:26}]},
+ {name:"BG 410", d:"410", tags:["آخر 3 مشاتيح"], v:[{now:26}]},
  {name:"بوندرول", sub:"Bondrol", v:[{now:127}]}
 ];
 const OFF = {}; OFFERS.forEach(o => { if (o.pid) OFF[o.pid] = o; });
 const minNow = o => Math.min(...o.v.map(x => x.now));
 const saveOf = o => Math.max(0, ...o.v.map(x => x.old ? x.old - x.now : 0));
-const priceList = (o, cls) => `<ul class="prices ${cls || ""}">${o.v.map(x => `<li>${x.l ? `<span class="vl">${esc(x.l)}</span>` : ""}<b class="now">${x.now}<small>₪</small></b>${x.old ? `<s>بدل ${x.old} ₪</s>` : ""}</li>`).join("")}${o.note ? `<li><span class="note">${esc(o.note)}</span></li>` : ""}</ul>`;
+const priceList = (o, cls) => `<ul class="prices ${cls || ""}">${o.v.map(x => `<li>${x.l ? `<span class="vl">${esc(x.l)}</span>` : ""}<span class="pv"><b class="now">${x.now} <small>₪</small></b>${x.old ? `<span class="was">بدل <s>${x.old} ₪</s></span>` : ""}</span></li>`).join("")}${o.note ? `<li><span class="note">${esc(o.note)}</span></li>` : ""}</ul>`;
+const waFor = (p, extra) => OFF[p.id] ? waLink(GREET + "شاهدت عروض نهاية السنة وأريد حجز:\n" + offerText(OFF[p.id]) + (extra ? "\n" + extra : "")) : waProduct(p, extra);
 const offerText = o => o.name + (o.sub ? " (" + o.sub + ")" : "") + ": " + o.v.map(x => (x.l ? x.l + " " : "") + x.now + " شيكل").join("، ");
 
 /* ---------- helpers ---------- */
@@ -760,18 +768,16 @@ function stdLabel(s){ return s === "5452" ? "مياه شرب 5452" : s === "FIRE
 
 /* ---------- offers ---------- */
 const pOf = id => P.find(x => x.id === id) || {};
-const PLAY = '<svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>';
 $("#deals").innerHTML = OFFERS.map(o => {
   const img = o.pid || o.img;
   const s = saveOf(o);
   const tags = [...(o.tags || []).map(t => `<span>${esc(t)}</span>`), s ? `<span class="save">وفّر ${s} ₪</span>` : ""].join("");
   return `<article class="deal-card">
-    <div class="dc-img">${img ? `<img src="img/${img}.webp?v=2" alt="${esc(o.name)}" loading="lazy" decoding="async">` : `<span class="ph">${esc(o.name)}</span>`}${o.video ? `<span class="vtag">${PLAY}في الفيديو</span>` : ""}</div>
+    <div class="dc-img">${img ? `<img src="img/${img}.webp?v=2" alt="${esc(o.name)}" loading="lazy" decoding="async">` : `<span class="ph">${esc(o.d || o.name)}</span>`}</div>
     <div class="dc-body">
-      <div class="dc-name"><span class="code">${esc(o.name)}</span>${o.sub ? `<span class="sub">${esc(o.sub)}</span>` : ""}</div>
+      <div class="dc-name"><span class="code">${esc(o.d || o.name)}</span>${o.sub ? `<span class="sub">${esc(o.sub)}</span>` : ""}</div>
       ${tags ? `<div class="dc-tags">${tags}</div>` : ""}
       ${priceList(o)}
-      ${o.pid && pOf(o.pid).pack ? `<span class="dc-pack">${ICON_BOX}${esc(pOf(o.pid).pack)}</span>` : ""}
       <div class="dc-act"><a class="btn btn-wa" href="${waLink(GREET + "شاهدت عروض نهاية السنة وأريد حجز:\n" + offerText(o))}" target="_blank" rel="noopener">${ICON_WA}احجز العرض</a>${o.pid ? `<button class="btn-info" type="button" data-open="${o.pid}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>تفاصيل المنتج والاستهلاك<span class="chev" aria-hidden="true">‹</span></button>` : ""}</div>
     </div></article>`;
 }).join("");
@@ -849,7 +855,7 @@ function openProduct(id, push){
       </dl>
       ${p.calc ? calcHTML(p) : ""}
       <div class="sheet-cta">
-        <a class="btn btn-wa" id="sh-wa" href="${OFF[p.id] ? waLink(GREET + "شاهدت عروض نهاية السنة وأريد حجز:\n" + offerText(OFF[p.id])) : waProduct(p)}" target="_blank" rel="noopener">${ICON_WA}اطلب عرض سعر عبر واتساب</a>
+        <a class="btn btn-wa" id="sh-wa" href="${waFor(p)}" target="_blank" rel="noopener">${ICON_WA}اطلب عرض سعر عبر واتساب</a>
         <button class="btn btn-soft" type="button" data-page="${p.pg}">صفحة الكتالوج</button>
       </div>
     </div></div>`;
@@ -899,7 +905,7 @@ function wireCalc(p){
     overlay.querySelector("#c-n").textContent = area ? qty : 0;
     overlay.querySelector("#c-u").textContent = "× " + C.unit;
     overlay.querySelector("#c-d").textContent = area ? detail : "أدخل المساحة لحساب الكمية.";
-    overlay.querySelector("#sh-wa").href = waProduct(p, area ? `المساحة: ${fmt(area)} م²، الكمية التقريبية: ${qty} × ${C.unit}` : "");
+    overlay.querySelector("#sh-wa").href = waFor(p, area ? `المساحة: ${fmt(area)} م²، الكمية التقريبية: ${qty} × ${C.unit}` : "");
   };
   [a, t, l].forEach(i => i && i.addEventListener("input", run));
   run();
